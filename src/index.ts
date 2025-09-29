@@ -12,6 +12,7 @@ import PlanRouter from "./router/plan.router";
 import { startExpireCron } from "./corn/expireSubscriptions";
 import wrongWordRouter from "./router/wrongWord.router";
 import leaderboardRouter from "./router/leaderboard.router";
+import audioRouter from "./router/audio.router";
 
 dotenv.config();
 
@@ -39,6 +40,8 @@ app.use("/subscriptions", SubscriptionRouter);
 app.use("/wrong", wrongWordRouter);
 
 app.use("/plan", PlanRouter);
+
+app.use("/audio", audioRouter);
 
 app.use("/leaderboard", leaderboardRouter);
 startExpireCron();
